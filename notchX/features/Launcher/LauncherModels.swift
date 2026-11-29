@@ -11,7 +11,7 @@ import KeyboardShortcuts
 import SwiftUI
 
 extension KeyboardShortcuts.Name {
-    static let toggleLauncher = Self("nx.toggleLauncher", default: .init(.space, modifiers: [.command, .shift]))
+    static let toggleLauncher = Self("nx.toggleLauncher", default: .init(.space, modifiers: [.option]))
 }
 
 enum WebSearchEngine: String, CaseIterable, Identifiable, Defaults.Serializable {

@@ -43,6 +43,8 @@ enum SnapshotRenderer {
                      CGSize(width: LauncherController.width, height: LauncherController.height)))
 
         Task { @MainActor in
+            LauncherSearch.shared.reindexAppsIfNeeded()
+            try? await Task.sleep(for: .seconds(3))
             for (name, view, size) in jobs {
                 if name == "launcher" {
                     launcherModel.isPresented = true

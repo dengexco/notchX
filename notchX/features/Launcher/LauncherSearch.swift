@@ -24,6 +24,8 @@ final class LauncherSearch {
         let name: String
         let url: URL
         let bundleID: String?
+        /// Other names to match, e.g. "Calendar" for "Takvim".
+        var aliases: [String] = []
     }
 
     private(set) var apps: [AppEntry] = []
@@ -62,16 +64,28 @@ final class LauncherSearch {
                     let key = id ?? item.path
                     guard !seen.contains(key) else { continue }
                     seen.insert(key)
-                    let name = (bundle?.localizedInfoDictionary?["CFBundleDisplayName"] as? String)
-                        ?? (bundle?.infoDictionary?["CFBundleDisplayName"] as? String)
-                        ?? item.deletingPathExtension().lastPathComponent
-                    result.append(AppEntry(name: name, url: item, bundleID: id))
+                    let info = bundle?.infoDictionary
+                    if info?["LSUIElement"] as? Bool == true || info?["LSBackgroundOnly"] as? Bool == true { continue }
+                    let fileName = item.deletingPathExtension().lastPathComponent
+                    // Finder's display name is localized ("Takvim" for Calendar on a Turkish Mac).
+                    var name = (FileManager.default.displayName(atPath: item.path) as NSString).deletingPathExtension
+                    if name.isEmpty { name = fileName }
+                    let aliases = [fileName, info?["CFBundleName"] as? String, info?["CFBundleDisplayName"] as? String]
+                        .compactMap { $0 }
+                        .filter { $0 != name }
+                    result.append(AppEntry(name: name, url: item, bundleID: id, aliases: Array(Set(aliases))))
                 } else if depth < 1, (try? item.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true {
                     visit(item, depth: depth + 1)
                 }
             }
         }
         for root in roots { visit(URL(fileURLWithPath: root), depth: 0) }
+        // Finder lives in CoreServices with many hidden helpers, so add it on its own.
+        let finder = URL(fileURLWithPath: "/System/Library/CoreServices/Finder.app")
+        if !seen.contains("com.apple.finder") {
+            result.append(AppEntry(name: FileManager.default.displayName(atPath: finder.path).replacingOccurrences(of: ".app", with: ""),
+                                   url: finder, bundleID: "com.apple.finder", aliases: ["Finder"]))
+        }
         return result.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
@@ -100,6 +114,7 @@ final class LauncherSearch {
             items += quicklinkResults(query)
             items += webResults(query)
             items += extraResults(query)
+            items += SystemSettingsPanes.results(for: query)
         }
 
         // Frecency boost
@@ -164,7 +179,9 @@ final class LauncherSearch {
 
     private func appResults(_ q: String) -> [LauncherItem] {
         apps.compactMap { app in
-            guard let s = FuzzyMatcher.score(q, in: app.name) else { return nil }
+            let best = ([FuzzyMatcher.score(q, in: app.name)] + app.aliases.map { FuzzyMatcher.score(q, in: $0).map { $0 * 0.95 } })
+                .compactMap { $0 }.max()
+            guard let s = best else { return nil }
             return appItem(app, score: s)
         }
     }
@@ -351,7 +368,7 @@ extension LauncherSearch {
         }
 
         // Calendar: "schedule", "takvim", "toplantı"
-        if argument(q, after: ["schedule", "my schedule", "agenda", "meetings", "meeting", "takvim", "ajanda", "toplantı", "toplanti"]) != nil {
+        if argument(q, after: ["schedule", "my schedule", "agenda", "meetings", "meeting", "takvimim", "ajanda", "toplantı", "toplanti", "toplantılarım"]) != nil {
             if !CalendarAgenda.hasAccess {
                 items.append(LauncherItem(id: "cal:access", title: String(localized: "Allow Calendar Access"), subtitle: nil,
                                           icon: .symbol("calendar", .red), section: .calendar, accessory: "Allow", score: 1700) {

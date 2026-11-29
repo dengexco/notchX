@@ -37,7 +37,7 @@ struct OnboardingFinishView: View {
                 .toggleStyle(.switch)
                 .padding(.top, 8)
 
-            Text("notchX lives in your notch and menu bar, so it doesn't need a Dock icon. Press ⌘⇧Space for the launcher.")
+            Text("notchX lives in your notch and menu bar, so it doesn't need a Dock icon. Press ⌥Space for the launcher.")
                 .font(.callout)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)

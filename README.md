@@ -30,7 +30,7 @@
 - **Notes**: quick notes with Markdown, a floating note window that stays on top, and an opt-in clipboard history that can be saved encrypted.
 - Music controls with a visualizer, calendar, file shelf with AirDrop, camera mirror, battery and system HUD replacements, and optional weather.
 
-**Launcher** (`⌘⇧ Space`, changeable in Settings): a command bar that drops down from the notch. Everything that's a paid extra elsewhere is free here.
+**Launcher** (`⌥ Space`, changeable in Settings): a command bar that drops down from the notch. Everything that's a paid extra elsewhere is free here.
 - **Apps**: fuzzy search; the ones you use most rise to the top.
 - **On-device AI**: `ai …`, `summarize`, `fix grammar`, `shorter`, `explain` on what you type or your clipboard, using Apple Intelligence on your Mac. Nothing is sent to a server.
 - **Translation**: `translate …` / `çevir …`, on-device.
