@@ -183,7 +183,7 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : " – %lld"
           }
         },
@@ -767,7 +767,7 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%lld"
           }
         },
@@ -1011,7 +1011,7 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%lld%%"
           }
         },
@@ -1721,8 +1721,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Accessibility access is required to replace the system HUD."
+            "state" : "translated",
+            "value" : "Sistem göstergesini değiştirmek için Erişilebilirlik erişimi gerekir."
           }
         },
         "uk" : {
@@ -2302,8 +2302,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Advanced"
+            "state" : "translated",
+            "value" : "Gelişmiş"
           }
         },
         "uk" : {
@@ -2652,8 +2652,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Always show full event titles"
+            "state" : "translated",
+            "value" : "Etkinlik başlıklarının tamamını her zaman göster"
           }
         },
         "uk" : {
@@ -3132,8 +3132,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Auto-scroll to next event"
+            "state" : "translated",
+            "value" : "Sonraki etkinliğe otomatik kaydır"
           }
         },
         "uk" : {
@@ -4062,6 +4062,17 @@
         }
       }
     },
+    "Buy me a coffee" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bana bir kahve ısmarla"
+          }
+        }
+      }
+    },
     "Calculator" : {
       "localizations" : {
         "tr" : {
@@ -4614,8 +4625,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Change media with horizontal gestures"
+            "state" : "translated",
+            "value" : "Medyayı yatay hareketlerle değiştir"
           }
         },
         "uk" : {
@@ -5134,8 +5145,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choose any color"
+            "state" : "translated",
+            "value" : "Herhangi bir renk seçin"
           }
         },
         "uk" : {
@@ -5234,8 +5245,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choose between your system accent color or customize it with your own selection."
+            "state" : "translated",
+            "value" : "Sistem vurgu renginizi seçin veya kendi seçiminizle özelleştirin."
           }
         },
         "uk" : {
@@ -5344,8 +5355,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choose which service to use when sharing files from the shelf. Click the shelf button to select files, or drag files onto it to share immediately."
+            "state" : "translated",
+            "value" : "Raftaki dosyalar paylaşılırken kullanılacak hizmeti seçin. Dosya seçmek için raf düğmesine tıklayın veya hemen paylaşmak için dosyaları üzerine sürükleyin."
           }
         },
         "uk" : {
@@ -5594,8 +5605,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Clear slot"
+            "state" : "translated",
+            "value" : "Yuvayı temizle"
           }
         },
         "uk" : {
@@ -5904,8 +5915,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Closed Notch"
+            "state" : "translated",
+            "value" : "Kapalı Çentik"
           }
         },
         "uk" : {
@@ -6034,8 +6045,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Color Presets"
+            "state" : "translated",
+            "value" : "Renk Ön Ayarları"
           }
         },
         "uk" : {
@@ -6144,8 +6155,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Colored spectrogram"
+            "state" : "translated",
+            "value" : "Renkli spektrogram"
           }
         },
         "uk" : {
@@ -6484,8 +6495,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Copy items on drag"
+            "state" : "translated",
+            "value" : "Sürüklerken öğeleri kopyala"
           }
         },
         "uk" : {
@@ -6784,8 +6795,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Currently selected: %@"
+            "state" : "translated",
+            "value" : "Şu an seçili: %@"
           }
         },
         "uk" : {
@@ -6884,8 +6895,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Custom"
+            "state" : "translated",
+            "value" : "Özel"
           }
         },
         "uk" : {
@@ -7494,8 +7505,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Customize which controls appear in the music player. Volume expands when active."
+            "state" : "translated",
+            "value" : "Müzik çalarda görünecek denetimleri özelleştirin. Ses, etkin olduğunda genişler."
           }
         },
         "uk" : {
@@ -8254,8 +8265,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Drag a control onto a slot"
+            "state" : "translated",
+            "value" : "Bir denetimi yuvaya sürükleyin"
           }
         },
         "uk" : {
@@ -8354,8 +8365,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Drag items in the preview to reorder or drop from the palette"
+            "state" : "translated",
+            "value" : "Sıralamayı değiştirmek için önizlemedeki öğeleri sürükleyin veya paletten bırakın"
           }
         },
         "uk" : {
@@ -9365,8 +9376,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enable haptic feedback"
+            "state" : "translated",
+            "value" : "Dokunsal geri bildirimi etkinleştir"
           }
         },
         "uk" : {
@@ -9885,8 +9896,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Expanded drag detection area"
+            "state" : "translated",
+            "value" : "Genişletilmiş sürükleme algılama alanı"
           }
         },
         "uk" : {
@@ -10246,8 +10257,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Files dropped on the shelf will be shared via this service"
+            "state" : "translated",
+            "value" : "Rafa bırakılan dosyalar bu hizmet üzerinden paylaşılır"
           }
         },
         "uk" : {
@@ -10556,8 +10567,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Full screen behavior"
+            "state" : "translated",
+            "value" : "Tam ekran davranışı"
           }
         },
         "uk" : {
@@ -11626,8 +11637,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hide all-day events"
+            "state" : "translated",
+            "value" : "Tüm gün süren etkinlikleri gizle"
           }
         },
         "uk" : {
@@ -11836,8 +11847,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hide for all apps"
+            "state" : "translated",
+            "value" : "Tüm uygulamalarda gizle"
           }
         },
         "uk" : {
@@ -11936,8 +11947,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hide for media app only"
+            "state" : "translated",
+            "value" : "Yalnızca medya uygulamasında gizle"
           }
         },
         "uk" : {
@@ -12036,8 +12047,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hide from screen recording"
+            "state" : "translated",
+            "value" : "Ekran kaydından gizle"
           }
         },
         "uk" : {
@@ -12136,8 +12147,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hide title bar"
+            "state" : "translated",
+            "value" : "Başlık çubuğunu gizle"
           }
         },
         "uk" : {
@@ -12436,8 +12447,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hover delay"
+            "state" : "translated",
+            "value" : "Üzerine gelme gecikmesi"
           }
         },
         "uk" : {
@@ -13027,8 +13038,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Layout Preview"
+            "state" : "translated",
+            "value" : "Düzen Önizlemesi"
           }
         },
         "uk" : {
@@ -13207,8 +13218,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lottie JSON URL"
+            "state" : "translated",
+            "value" : "Lottie JSON URL'si"
           }
         },
         "uk" : {
@@ -13757,8 +13768,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Match menu bar height"
+            "state" : "translated",
+            "value" : "Menü çubuğu yüksekliğine uydur"
           }
         },
         "uk" : {
@@ -13957,8 +13968,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Match real notch height"
+            "state" : "translated",
+            "value" : "Gerçek çentik yüksekliğine uydur"
           }
         },
         "uk" : {
@@ -15323,8 +15334,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Muted"
+            "state" : "translated",
+            "value" : "Sessiz"
           }
         },
         "uk" : {
@@ -15863,8 +15874,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No events"
+            "state" : "translated",
+            "value" : "Etkinlik yok"
           }
         },
         "uk" : {
@@ -16424,8 +16435,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Notch height on non-notch displays"
+            "state" : "translated",
+            "value" : "Çentiksiz ekranlarda çentik yüksekliği"
           }
         },
         "uk" : {
@@ -16524,8 +16535,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Notch height on notch displays"
+            "state" : "translated",
+            "value" : "Çentikli ekranlarda çentik yüksekliği"
           }
         },
         "uk" : {
@@ -16624,8 +16635,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Notch sizing"
+            "state" : "translated",
+            "value" : "Çentik boyutlandırma"
           }
         },
         "uk" : {
@@ -16974,8 +16985,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Open Notch"
+            "state" : "translated",
+            "value" : "Açık Çentik"
           }
         },
         "uk" : {
@@ -17454,8 +17465,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Option key behaviour"
+            "state" : "translated",
+            "value" : "Option tuşu davranışı"
           }
         },
         "uk" : {
@@ -17634,8 +17645,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pick a Color"
+            "state" : "translated",
+            "value" : "Bir Renk Seçin"
           }
         },
         "uk" : {
@@ -17894,8 +17905,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Preferred display"
+            "state" : "translated",
+            "value" : "Tercih edilen ekran"
           }
         },
         "uk" : {
@@ -18014,8 +18025,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Progress bar style"
+            "state" : "translated",
+            "value" : "İlerleme çubuğu stili"
           }
         },
         "uk" : {
@@ -18124,8 +18135,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quick Share"
+            "state" : "translated",
+            "value" : "Hızlı Paylaş"
           }
         },
         "uk" : {
@@ -18224,8 +18235,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quick Share Service"
+            "state" : "translated",
+            "value" : "Hızlı Paylaşım Hizmeti"
           }
         },
         "uk" : {
@@ -19064,8 +19075,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Remove from shelf after dragging"
+            "state" : "translated",
+            "value" : "Sürükledikten sonra raftan kaldır"
           }
         },
         "uk" : {
@@ -19164,8 +19175,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Replace system HUD"
+            "state" : "translated",
+            "value" : "Sistem göstergesini değiştir"
           }
         },
         "uk" : {
@@ -19264,8 +19275,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Replaces the standard macOS volume, display brightness, and keyboard brightness HUDs with a custom design."
+            "state" : "translated",
+            "value" : "Standart macOS ses, ekran parlaklığı ve klavye parlaklığı göstergelerini özel bir tasarımla değiştirir."
           }
         },
         "uk" : {
@@ -19364,8 +19375,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Request Accessibility"
+            "state" : "translated",
+            "value" : "Erişilebilirlik İste"
           }
         },
         "uk" : {
@@ -19494,8 +19505,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reset to Defaults"
+            "state" : "translated",
+            "value" : "Varsayılanlara Sıfırla"
           }
         },
         "uk" : {
@@ -20622,8 +20633,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show HUD in open notch"
+            "state" : "translated",
+            "value" : "Açık çentikte göstergeyi göster"
           }
         },
         "uk" : {
@@ -21052,8 +21063,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show cool face animation while inactive"
+            "state" : "translated",
+            "value" : "Boşta iken yüz animasyonunu göster"
           }
         },
         "uk" : {
@@ -21162,8 +21173,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show lyrics below artist name"
+            "state" : "translated",
+            "value" : "Şarkı sözlerini sanatçı adının altında göster"
           }
         },
         "uk" : {
@@ -21262,8 +21273,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show menu bar icon"
+            "state" : "translated",
+            "value" : "Menü çubuğu simgesini göster"
           }
         },
         "uk" : {
@@ -21362,8 +21373,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show music live activity"
+            "state" : "translated",
+            "value" : "Müzik canlı etkinliğini göster"
           }
         },
         "uk" : {
@@ -21462,8 +21473,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show notch on lock screen"
+            "state" : "translated",
+            "value" : "Çentiği kilitli ekranda göster"
           }
         },
         "uk" : {
@@ -21662,8 +21673,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show percentage"
+            "state" : "translated",
+            "value" : "Yüzdeyi göster"
           }
         },
         "uk" : {
@@ -21972,8 +21983,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show settings icon in notch"
+            "state" : "translated",
+            "value" : "Çentikte ayarlar simgesini göster"
           }
         },
         "uk" : {
@@ -22072,8 +22083,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Show sneak peek on playback changes"
+            "state" : "translated",
+            "value" : "Oynatma değişikliklerinde kısa önizleme göster"
           }
         },
         "uk" : {
@@ -23244,8 +23255,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "System"
+            "state" : "translated",
+            "value" : "Sistem"
           }
         },
         "uk" : {
@@ -23258,6 +23269,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "System"
+          }
+        }
+      }
+    },
+    "System Settings" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Ayarları"
           }
         }
       }
@@ -23794,8 +23815,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tint progress bar with accent color"
+            "state" : "translated",
+            "value" : "İlerleme çubuğunu vurgu rengiyle renklendir"
           }
         },
         "uk" : {
@@ -24651,8 +24672,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Unmuted"
+            "state" : "translated",
+            "value" : "Sesi açık"
           }
         },
         "uk" : {
@@ -25001,8 +25022,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Use your macOS system accent color"
+            "state" : "translated",
+            "value" : "macOS sistem vurgu renginizi kullanın"
           }
         },
         "uk" : {
@@ -25101,8 +25122,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Using System Accent"
+            "state" : "translated",
+            "value" : "Sistem Vurgusu Kullanılıyor"
           }
         },
         "uk" : {
@@ -25401,8 +25422,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "View on GitHub: pear-devs/pear-desktop"
+            "state" : "translated",
+            "value" : "GitHub'da görüntüle: pear-devs/pear-desktop"
           }
         },
         "uk" : {
@@ -25741,8 +25762,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Window Appearance"
+            "state" : "translated",
+            "value" : "Pencere Görünümü"
           }
         },
         "uk" : {
@@ -25841,8 +25862,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Window Behavior"
+            "state" : "translated",
+            "value" : "Pencere Davranışı"
           }
         },
         "uk" : {
@@ -26291,8 +26312,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your macOS system accent color"
+            "state" : "translated",
+            "value" : "macOS sistem vurgu renginiz"
           }
         },
         "uk" : {
@@ -26421,7 +26442,7 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "boring.notch"
           }
         },
@@ -26541,7 +26562,7 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "https://github.com/pear-devs/pear-desktop"
           }
         },
@@ -26761,7 +26782,7 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "notchX"
           }
         },
@@ -26819,12 +26840,23 @@
         }
       }
     },
-    "notchX lives in your notch and menu bar, so it doesn't need a Dock icon. Press ⌘⇧Space for the launcher." : {
+    "notchX is free. If you like it, you can support it here." : {
+      "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "notchX çentikte ve menü çubuğunda yaşar, bu yüzden Dock simgesine ihtiyaç duymaz. Başlatıcı için ⌘⇧Boşluk'a basın."
+            "value" : "notchX ücretsiz. Beğendiyseniz buradan destek olabilirsiniz."
+          }
+        }
+      }
+    },
+    "notchX lives in your notch and menu bar, so it doesn't need a Dock icon. Press ⌥Space for the launcher." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "notchX çentikte ve menü çubuğunda yaşar, bu yüzden Dock simgesine ihtiyaç duymaz. Başlatıcı için ⌥Boşluk'a basın."
           }
         }
       }
@@ -27406,28 +27438,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "🍅%lld"
-          }
-        }
-      }
-    },
-    "Buy me a coffee" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bana bir kahve ısmarla"
-          }
-        }
-      }
-    },
-    "notchX is free. If you like it, you can support it here." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "notchX ücretsiz. Beğendiyseniz buradan destek olabilirsiniz."
           }
         }
       }
