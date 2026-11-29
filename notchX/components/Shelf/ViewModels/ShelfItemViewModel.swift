@@ -990,6 +990,8 @@ final class ShelfItemViewModel: ObservableObject {
             
             alert.accessoryView = accessoryView
             
+            alert.window.level = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 5)
+            NSApp.activate(ignoringOtherApps: true)
             let response = alert.runModal()
             
             if response == .alertFirstButtonReturn {
@@ -1063,6 +1065,8 @@ final class ShelfItemViewModel: ObservableObject {
             alert.informativeText = message
             alert.alertStyle = .warning
             alert.addButton(withTitle: "OK")
+            alert.window.level = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 5)
+            NSApp.activate(ignoringOtherApps: true)
             alert.runModal()
         }
     }

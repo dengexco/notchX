@@ -88,24 +88,23 @@ class QuickShareService: ObservableObject {
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = true
         panel.canChooseFiles = true
-        panel.title = "Select Files for \(provider.id)"
-        panel.message = "Choose files to share via \(provider.id)"
-
-        let completion: (NSApplication.ModalResponse) -> Void = { [weak self] response in
-            defer {
+        panel.title = String(localized: "Select Files for \(provider.id)")
+        panel.message = String(localized: "Choose files to share via \(provider.id)")
+        // The notch panel never activates the app, so a modal picker could open
+        // behind other windows and leave notchX waiting on a dialog nobody can see.
+        // Bring the app forward, keep the picker above the notch, and don't block.
+        panel.level = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 5)
+        NSApp.activate(ignoringOtherApps: true)
+        panel.begin { [weak self] response in
+            Task { @MainActor in
                 self?.isPickerOpen = false
                 SharingStateManager.shared.endInteraction()
-            }
-
-            if response == .OK && !panel.urls.isEmpty {
-                Task {
+                if response == .OK && !panel.urls.isEmpty {
                     await self?.shareFilesOrText(panel.urls, using: provider, from: view)
                 }
             }
         }
-
-        let response = panel.runModal()
-        completion(response)
+        panel.makeKeyAndOrderFront(nil)
     }
     
     // MARK: - Sharing
@@ -123,6 +122,9 @@ class QuickShareService: ObservableObject {
             self?.stopSharingAccessingURLs()
         }
         lifecycleDelegate = delegate
+
+        // AirDrop and share sheets need the app in front, otherwise they open behind other windows.
+        NSApp.activate(ignoringOtherApps: true)
 
         if let svc = cachedServices[provider.id], svc.canPerform(withItems: items) {
             // For direct service path, explicitly mark service interaction start
