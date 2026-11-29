@@ -2,7 +2,7 @@
 //  NotesNotchView.swift
 //  notchX
 //
-//  Notes tab: quick one-line notes on the left, clipboard history on the right.
+//  Created by dengeX on 29.11.2026.
 //
 
 import Defaults
@@ -32,7 +32,19 @@ struct NotesNotchView: View {
 
     private var notesColumn: some View {
         VStack(alignment: .leading, spacing: 6) {
-            ColumnHeader(title: "Quick notes", symbol: "note.text")
+            HStack {
+                ColumnHeader(title: "Quick notes", symbol: "note.text")
+                Spacer()
+                Button {
+                    FloatingNoteController.shared.show()
+                } label: {
+                    Image(systemName: "macwindow.on.rectangle")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(Color.notchAccent)
+                }
+                .buttonStyle(.plain)
+                .help("Open floating note")
+            }
             HStack(spacing: 8) {
                 Image(systemName: "square.and.pencil")
                     .foregroundStyle(Color.notchAccent)
@@ -125,7 +137,7 @@ struct NotesNotchView: View {
 }
 
 private struct ColumnHeader: View {
-    let title: String
+    let title: LocalizedStringKey
     let symbol: String
 
     var body: some View {
@@ -136,7 +148,7 @@ private struct ColumnHeader: View {
 }
 
 private struct EmptyHint: View {
-    let text: String
+    let text: LocalizedStringKey
 
     var body: some View {
         Text(text)
@@ -152,13 +164,13 @@ private struct CompactRow: View {
     let detail: String?
     let onTap: () -> Void
     let onDelete: () -> Void
-    let tapHelp: String
+    let tapHelp: LocalizedStringKey
     @State private var hovering = false
     @State private var copied = false
 
     var body: some View {
         HStack(spacing: 6) {
-            Text(text.replacingOccurrences(of: "\n", with: " "))
+            Text((try? AttributedString(markdown: text.replacingOccurrences(of: "\n", with: " "))) ?? AttributedString(text))
                 .font(.system(size: 12, design: .rounded))
                 .foregroundStyle(.white.opacity(0.9))
                 .lineLimit(1)
