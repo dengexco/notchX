@@ -29,7 +29,7 @@ struct DynamicNotchApp: App {
     }
 
     var body: some Scene {
-        MenuBarExtra("boring.notch", systemImage: "sparkle", isInserted: $showMenuBarIcon) {
+        MenuBarExtra("notchX", systemImage: "sparkle", isInserted: $showMenuBarIcon) {
             Button("Settings") {
                 DispatchQueue.main.async {
                     SettingsWindowController.shared.showWindow()
@@ -38,7 +38,7 @@ struct DynamicNotchApp: App {
             .keyboardShortcut(KeyEquivalent(","), modifiers: .command)
             CheckForUpdatesView(updater: updaterController.updater)
             Divider()
-            Button("Restart Boring Notch") {
+            Button("Restart notchX") {
                 ApplicationRelauncher.restart()
             }
             Button("Quit", role: .destructive) {
@@ -72,7 +72,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         return false
     }
 
+    /// Clicking the Dock icon opens the main notchX window, like any Mac app.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        SettingsWindowController.shared.showWindow()
+        return true
+    }
+
     func applicationWillTerminate(_ notification: Notification) {
+        FocusModeController.shared.turnOffIfNeeded()
         NotificationCenter.default.removeObserver(self)
         if let observer = screenLockedObserver {
             DistributedNotificationCenter.default().removeObserver(observer)
@@ -280,6 +287,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        AppPresence.start()
+        _ = PomodoroManager.shared
+        _ = TodoStore.shared
+        _ = ClipboardHistory.shared
+        _ = ThemeStore.shared
+        _ = WeatherService.shared
+        _ = RemindersSync.shared
 
         NotificationCenter.default.addObserver(
             self,

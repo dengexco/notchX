@@ -160,7 +160,7 @@ class BoringViewModel: NSObject, ObservableObject {
                     }
                 }
 
-                NSApp.setActivationPolicy(.accessory)
+                AppPresence.windowDidClose()
                 NSApp.deactivate()
             }
 
