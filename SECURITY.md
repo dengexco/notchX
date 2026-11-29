@@ -1,11 +1,29 @@
-# Security Policy
+# Security policy
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-The Bored Team and community take security bugs in Boring Notch seriously. We appreciate your efforts to responsibly disclose your findings, and will make every effort to acknowledge your contributions.
+Please report security problems **privately** through
+[GitHub Security Advisories](https://github.com/dengexco/notchX/security/advisories/new),
+not as a public issue. Include steps to reproduce and the notchX and macOS versions.
+We aim to reply within a week.
 
-To report a security issue, please use the GitHub Security Advisory ["Report a Vulnerability"](https://github.com/TheBoredTeam/boring.notch/security/advisories/new) tab.
+## How notchX protects you
 
-The Bored Team will send a response indicating the next steps in handling your report. After the initial reply to your report, we will keep you informed of the progress towards a fix and full announcement, and may ask for additional information or guidance.
+- **App Sandbox.** notchX runs sandboxed. It can't read your files except ones you pick
+  (shelf, theme or quicklink import) and it can't run shell commands or scripts.
+- **Data stays on your Mac.** Tasks, notes, focus history, launcher ranking, quicklinks and
+  themes are plain JSON files in the app's container
+  (`~/Library/Containers/com.dengexco.notchX/Data/Library/Application Support/notchX`).
+  There are no accounts, analytics or telemetry.
+- **Opt-in network.** Every network connection is listed in the README's Privacy table.
+  Weather, lyrics and Reminders sync are off until you turn them on.
+- **Clipboard history** is off by default, lives in memory only, and skips items password
+  managers mark as concealed or transient.
+- **Shared files are untrusted.** Theme and quicklink imports are size-limited and validated;
+  quicklinks can only open `https`, `http` or `mailto` links.
+- **Signed updates.** Updates are delivered with Sparkle over HTTPS and must be signed with
+  the notchX EdDSA key (see [docs/RELEASING.md](docs/RELEASING.md)).
 
-Report security bugs in third-party dependencies to the person or team maintaining the package or dependency.
+## Supported versions
+
+Only the latest release receives security fixes.

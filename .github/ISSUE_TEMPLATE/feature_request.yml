@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an idea for notchX
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like notchX to do, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy
+      description: notchX keeps data on the Mac. Would this feature need the network or new permissions?
