@@ -15,7 +15,7 @@ import SwiftUI
 import SwiftUIIntrospect
 
 struct SettingsView: View {
-    @State private var selectedTab = "General"
+    @State private var selectedTab = "Today"
     @State private var accentColorUpdateTrigger = UUID()
 
     let updaterController: SPUStandardUpdaterController?
@@ -27,11 +27,29 @@ struct SettingsView: View {
     var body: some View {
         NavigationSplitView {
             List(selection: $selectedTab) {
+                NavigationLink(value: "Today") {
+                    Label("Today", systemImage: "sun.max")
+                }
                 NavigationLink(value: "General") {
                     Label("General", systemImage: "gear")
                 }
                 NavigationLink(value: "Appearance") {
                     Label("Appearance", systemImage: "eye")
+                }
+                NavigationLink(value: "Theme") {
+                    Label("Theme", systemImage: "paintpalette")
+                }
+                NavigationLink(value: "Tasks") {
+                    Label("Tasks", systemImage: "checklist")
+                }
+                NavigationLink(value: "Focus") {
+                    Label("Focus", systemImage: "timer")
+                }
+                NavigationLink(value: "Notes") {
+                    Label("Notes", systemImage: "note.text")
+                }
+                NavigationLink(value: "Weather") {
+                    Label("Weather", systemImage: "cloud.sun")
                 }
                 NavigationLink(value: "Media") {
                     Label("Media", systemImage: "play.laptopcomputer")
@@ -71,10 +89,22 @@ struct SettingsView: View {
         } detail: {
             Group {
                 switch selectedTab {
+                case "Today":
+                    TodayDashboard()
                 case "General":
                     GeneralSettings()
                 case "Appearance":
                     Appearance()
+                case "Theme":
+                    ThemeSettings()
+                case "Tasks":
+                    TodoSettings()
+                case "Focus":
+                    PomodoroSettings()
+                case "Notes":
+                    NotesSettings()
+                case "Weather":
+                    WeatherSettings()
                 case "Media":
                     Media()
                 case "Calendar":
@@ -159,6 +189,9 @@ struct GeneralSettings: View {
                     Text("Show menu bar icon")
                 }
                 .tint(.effectiveAccent)
+                Defaults.Toggle(key: .showInDock) {
+                    Text("Show in Dock")
+                }
                 LaunchAtLogin.Toggle("Launch at login")
                 Defaults.Toggle(key: .showOnAllDisplays) {
                     Text("Show on all displays")
@@ -691,6 +724,9 @@ struct Media: View {
                 Text("Customize which controls appear in the music player. Volume expands when active.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                Text("Lyrics are looked up on lrclib.net: when enabled, the current song title and artist are sent there.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
         .accentColor(.effectiveAccent)
@@ -870,7 +906,7 @@ struct About: View {
                 HStack(spacing: 30) {
                     Spacer(minLength: 0)
                     Button {
-                        if let url = URL(string: "https://github.com/TheBoredTeam/boring.notch") {
+                        if let url = URL(string: "https://github.com/dengexco/notchX") {
                             NSWorkspace.shared.open(url)
                         }
                     } label: {
@@ -889,7 +925,7 @@ struct About: View {
             }
             VStack(spacing: 0) {
                 Divider()
-                Text("Made with 🫶🏻 by not so boring not.people")
+                Text("Based on Boring Notch by TheBoredTeam")
                     .foregroundStyle(.secondary)
                     .padding(.top, 5)
                     .padding(.bottom, 7)

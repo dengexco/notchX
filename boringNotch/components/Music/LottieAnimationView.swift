@@ -11,10 +11,11 @@ import Defaults
 struct LottieAnimationContainer: View {
     @Default(.selectedVisualizer) var selectedVisualizer
     var body: some View {
-        if selectedVisualizer == nil {
-            LottieView(url: URL(string: "https://assets9.lottiefiles.com/packages/lf20_mniampqn.json")!, speed: 1.0, loopMode: .loop)
+        // No remote default: a third-party animation is only fetched when the user adds one.
+        if let selectedVisualizer {
+            LottieView(url: selectedVisualizer.url, speed: selectedVisualizer.speed, loopMode: .loop)
         } else {
-            LottieView(url: selectedVisualizer!.url, speed: selectedVisualizer!.speed, loopMode: .loop)
+            AudioSpectrumView(isPlaying: .constant(true))
         }
     }
 }

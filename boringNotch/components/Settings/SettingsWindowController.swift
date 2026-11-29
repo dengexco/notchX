@@ -31,6 +31,8 @@ class SettingsWindowController: NSWindowController {
         fatalError("init(coder:) has not been implemented")
     }
     
+    var isWindowVisible: Bool { window?.isVisible == true }
+
     func setUpdaterController(_ controller: SPUStandardUpdaterController) {
         self.updaterController = controller
         // Recreate the content view with the proper updater controller
@@ -40,7 +42,7 @@ class SettingsWindowController: NSWindowController {
     private func setupWindow() {
         guard let window = window else { return }
         
-        window.title = "Boring Notch Settings"
+        window.title = "notchX"
         window.titlebarAppearsTransparent = false
         window.titleVisibility = .visible
         window.toolbarStyle = .unified
@@ -100,8 +102,8 @@ class SettingsWindowController: NSWindowController {
     private func relinquishFocus() {
         window?.orderOut(nil)
         
-        // Set app back to accessory mode immediately
-        NSApp.setActivationPolicy(.accessory)
+        // Go back to a background utility unless the user keeps notchX in the Dock
+        AppPresence.windowDidClose()
     }
 }
 

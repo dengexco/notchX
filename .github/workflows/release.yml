@@ -19,7 +19,7 @@ permissions:
 
 env:
   PROJECT_NAME: boringNotch
-  APP_NAME: Boring Notch
+  APP_NAME: notchX
   BETA_CHANNEL_NAME: beta
 
 jobs:

@@ -20,6 +20,7 @@ struct ContentView: View {
 
     @ObservedObject var coordinator = BoringViewCoordinator.shared
     @ObservedObject var musicManager = MusicManager.shared
+    @ObservedObject var pomodoro = PomodoroManager.shared
     @ObservedObject var batteryModel = BatteryStatusViewModel.shared
     @ObservedObject var brightnessManager = BrightnessManager.shared
     @ObservedObject var volumeManager = VolumeManager.shared
@@ -100,11 +101,10 @@ struct ContentView: View {
                         : cornerRadiusInsets.closed.bottom
                     )
                     .padding([.horizontal, .bottom], vm.notchState == .open ? 12 : 0)
-                    .background(.black)
+                    .background(NotchBackgroundView(isOpen: vm.notchState == .open, hasCameraNotch: screenHasCameraNotch))
                     .clipShape(currentNotchShape)
                     .overlay(alignment: .top) {
-                        Rectangle()
-                            .fill(.black)
+                        NotchTopEdgeView(isOpen: vm.notchState == .open, hasCameraNotch: screenHasCameraNotch)
                             .frame(height: 1)
                             .padding(.horizontal, topCornerRadius)
                     }
@@ -242,6 +242,13 @@ struct ContentView: View {
         }
     }
 
+    /// True on MacBooks whose display has a camera cutout. On a Mac mini or an
+    /// external display there is no hardware notch, so the closed notch can be themed too.
+    private var screenHasCameraNotch: Bool {
+        guard let uuid = vm.screenUUID, let screen = NSScreen.screen(withUUID: uuid) else { return true }
+        return screen.safeAreaInsets.top > 0
+    }
+
     @ViewBuilder
     func NotchLayout() -> some View {
         VStack(alignment: .leading) {
@@ -268,7 +275,7 @@ struct ContentView: View {
                             }
 
                             Rectangle()
-                                .fill(.black)
+                                .fill(.clear)
                                 .frame(width: vm.closedNotchSize.width + 10)
 
                             HStack {
@@ -286,6 +293,9 @@ struct ContentView: View {
                         .frame(height: vm.effectiveClosedNotchHeight, alignment: .center)
                       } else if coordinator.sneakPeek.show && Defaults[.inlineHUD] && (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && vm.notchState == .closed {
                           InlineHUD(type: $coordinator.sneakPeek.type, value: $coordinator.sneakPeek.value, icon: $coordinator.sneakPeek.icon, hoverAnimation: $isHovering, gestureProgress: $gestureProgress)
+                              .transition(.opacity)
+                      } else if !coordinator.expandingView.show && vm.notchState == .closed && pomodoro.isRunning && Defaults[.enablePomodoro] && Defaults[.pomodoroShowWhenClosed] && !vm.hideOnClosed {
+                          PomodoroClosedActivity(notchHeight: vm.effectiveClosedNotchHeight, notchWidth: vm.closedNotchSize.width)
                               .transition(.opacity)
                       } else if (!coordinator.expandingView.show || coordinator.expandingView.type == .music) && vm.notchState == .closed && (musicManager.isPlaying || !musicManager.isPlayerIdle) && coordinator.musicLiveActivityEnabled && !vm.hideOnClosed {
                           MusicLiveActivity()
@@ -349,6 +359,12 @@ struct ContentView: View {
                         NotchHomeView(albumArtNamespace: albumArtNamespace)
                     case .shelf:
                         ShelfView()
+                    case .todo:
+                        TodoNotchView()
+                    case .pomodoro:
+                        PomodoroNotchView()
+                    case .notes:
+                        NotesNotchView()
                     }
                 }
                 .transition(
@@ -375,7 +391,7 @@ struct ContentView: View {
                         height: max(0, vm.effectiveClosedNotchHeight - 12)
                     )
                 Rectangle()
-                    .fill(.black)
+                    .fill(.clear)
                     .frame(width: vm.closedNotchSize.width - 20)
                 MinimalFaceFeatures()
             }
@@ -402,7 +418,7 @@ struct ContentView: View {
                 )
 
             Rectangle()
-                .fill(.black)
+                .fill(.clear)
                 .overlay(
                     HStack(alignment: .top) {
                         if coordinator.expandingView.show
