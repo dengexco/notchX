@@ -27409,6 +27409,28 @@
           }
         }
       }
+    },
+    "Buy me a coffee" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bana bir kahve ısmarla"
+          }
+        }
+      }
+    },
+    "notchX is free. If you like it, you can support it here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "notchX ücretsiz. Beğendiyseniz buradan destek olabilirsiniz."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

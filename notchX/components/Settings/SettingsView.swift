@@ -943,9 +943,22 @@ struct About: View {
                 Text(verbatim: "Created by dengeX")
                     .font(.callout.weight(.semibold))
                     .padding(.top, 6)
+                Button {
+                    if let url = URL(string: "https://buymeacoffee.com/ronnich") { NSWorkspace.shared.open(url) }
+                } label: {
+                    Label("Buy me a coffee", systemImage: "cup.and.saucer.fill")
+                        .font(.callout.weight(.semibold))
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 6)
+                        .background(Color(red: 1, green: 0.867, blue: 0), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 8)
+                .help("notchX is free. If you like it, you can support it here.")
                 Text("Based on Boring Notch by TheBoredTeam")
                     .foregroundStyle(.secondary)
-                    .padding(.top, 2)
+                    .padding(.top, 6)
                     .padding(.bottom, 7)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 10)

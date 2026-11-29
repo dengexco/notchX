@@ -17,6 +17,7 @@
   <img src="https://img.shields.io/badge/macOS-14%2B-black" alt="macOS 14+">
   <img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0">
   <img src="https://img.shields.io/badge/languages-English%20·%20Türkçe-lightgrey" alt="English and Turkish">
+  <a href="https://buymeacoffee.com/ronnich"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
 </p>
 
 <p align="center"><img src="docs/screenshots/notch-tasks.png" width="640" alt="Tasks in the notch"></p>
@@ -100,6 +101,14 @@ open notchX.xcodeproj
 ```
 
 Press `⌘R` to run and `⌘U` to run the tests.
+
+## Support notchX
+
+notchX is free, with no ads and no tracking. If it saves you time, you can support its development:
+
+<a href="https://buymeacoffee.com/ronnich"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" height="36"></a>
+
+Starring the repo and sharing notchX helps too.
 
 ## Contributing
 
