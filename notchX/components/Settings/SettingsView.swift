@@ -36,6 +36,9 @@ struct SettingsView: View {
                 NavigationLink(value: "Appearance") {
                     Label("Appearance", systemImage: "eye")
                 }
+                NavigationLink(value: "Launcher") {
+                    Label("Launcher", systemImage: "command")
+                }
                 NavigationLink(value: "Theme") {
                     Label("Theme", systemImage: "paintpalette")
                 }
@@ -50,6 +53,9 @@ struct SettingsView: View {
                 }
                 NavigationLink(value: "Weather") {
                     Label("Weather", systemImage: "cloud.sun")
+                }
+                NavigationLink(value: "Sync") {
+                    Label("Sync", systemImage: "arrow.triangle.2.circlepath")
                 }
                 NavigationLink(value: "Media") {
                     Label("Media", systemImage: "play.laptopcomputer")
@@ -95,6 +101,8 @@ struct SettingsView: View {
                     GeneralSettings()
                 case "Appearance":
                     Appearance()
+                case "Launcher":
+                    LauncherSettings()
                 case "Theme":
                     ThemeSettings()
                 case "Tasks":
@@ -105,6 +113,8 @@ struct SettingsView: View {
                     NotesSettings()
                 case "Weather":
                     WeatherSettings()
+                case "Sync":
+                    SyncSettings()
                 case "Media":
                     Media()
                 case "Calendar":
@@ -191,6 +201,9 @@ struct GeneralSettings: View {
                 .tint(.effectiveAccent)
                 Defaults.Toggle(key: .showInDock) {
                     Text("Show in Dock")
+                }
+                Defaults.Toggle(key: .showLaunchAnimation) {
+                    Text("Play launch animation")
                 }
                 LaunchAtLogin.Toggle("Launch at login")
                 Defaults.Toggle(key: .showOnAllDisplays) {
@@ -925,9 +938,14 @@ struct About: View {
             }
             VStack(spacing: 0) {
                 Divider()
+                NotchXLockup(height: 26)
+                    .padding(.top, 10)
+                Text(verbatim: "Created by dengeX")
+                    .font(.callout.weight(.semibold))
+                    .padding(.top, 6)
                 Text("Based on Boring Notch by TheBoredTeam")
                     .foregroundStyle(.secondary)
-                    .padding(.top, 5)
+                    .padding(.top, 2)
                     .padding(.bottom, 7)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 10)

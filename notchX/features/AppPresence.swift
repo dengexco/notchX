@@ -2,8 +2,7 @@
 //  AppPresence.swift
 //  notchX
 //
-//  Controls whether notchX behaves like a regular Mac app (Dock icon, app switcher,
-//  main window on click) or stays as a background menu bar utility.
+//  Created by dengeX on 29.11.2026.
 //
 
 import AppKit

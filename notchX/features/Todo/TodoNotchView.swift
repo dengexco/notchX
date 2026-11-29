@@ -2,7 +2,7 @@
 //  TodoNotchView.swift
 //  notchX
 //
-//  Compact task list shown as a tab inside the open notch.
+//  Created by dengeX on 29.11.2026.
 //
 
 import Defaults

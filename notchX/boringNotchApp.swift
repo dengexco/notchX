@@ -287,13 +287,21 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if SnapshotRenderer.isRequested {
+            SnapshotRenderer.run()
+            return
+        }
+        if AppSupport.isTesting { return }
         AppPresence.start()
+        LaunchSplash.showIfEnabled()
+        LauncherController.shared.start()
         _ = PomodoroManager.shared
         _ = TodoStore.shared
         _ = ClipboardHistory.shared
         _ = ThemeStore.shared
         _ = WeatherService.shared
         _ = RemindersSync.shared
+        _ = FolderSync.shared
 
         NotificationCenter.default.addObserver(
             self,

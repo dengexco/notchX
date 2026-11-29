@@ -2,7 +2,7 @@
 //  NotchXSettingsViews.swift
 //  notchX
 //
-//  Settings pages for Theme, Tasks and Focus.
+//  Created by dengeX on 29.11.2026.
 //
 
 import Defaults
@@ -83,7 +83,7 @@ struct ThemeSettings: View {
         .navigationTitle("Theme")
     }
 
-    private func themeGrid(title: String, themes: [NotchTheme], footer: String) -> some View {
+    private func themeGrid(title: LocalizedStringKey, themes: [NotchTheme], footer: LocalizedStringKey) -> some View {
         Section {
             LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(themes) { option in
@@ -103,9 +103,9 @@ struct ThemeSettings: View {
     private var currentDisplayHint: String {
         let screen = BoringViewCoordinator.shared.preferredScreenUUID.flatMap { NSScreen.screen(withUUID: $0) } ?? NSScreen.main
         if (screen?.safeAreaInsets.top ?? 0) > 0 {
-            return "This display has a camera notch: notchX colors the notch when it opens and keeps it black when closed."
+            return String(localized: "This display has a camera notch: notchX colors the notch when it opens and keeps it black when closed.")
         }
-        return "This display has no camera notch (for example a Mac mini or external monitor), so the closed notch can be colored too."
+        return String(localized: "This display has no camera notch (for example a Mac mini or external monitor), so the closed notch can be colored too.")
     }
 
     private func hexBinding(_ hex: Binding<String>) -> Binding<Color> {
@@ -128,7 +128,7 @@ struct ThemeSettings: View {
         do {
             try encoder.encode(file).write(to: url, options: .atomic)
         } catch {
-            importError = "Couldn't save the theme: \(error.localizedDescription)"
+            importError = String(localized: "Couldn't save the theme: \(error.localizedDescription)")
         }
     }
 
@@ -142,12 +142,12 @@ struct ThemeSettings: View {
         do {
             // Theme files are tiny; refuse anything large.
             let size = (try url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
-            guard size < 16_384 else { importError = "That file is too large to be a notchX theme."; return }
+            guard size < 16_384 else { importError = String(localized: "That file is too large to be a notchX theme."); return }
             let file = try JSONDecoder().decode(NotchThemeFile.self, from: Data(contentsOf: url))
-            guard file.isValid else { importError = "That file isn't a valid notchX theme."; return }
+            guard file.isValid else { importError = String(localized: "That file isn't a valid notchX theme."); return }
             file.apply()
         } catch {
-            importError = "That file isn't a valid notchX theme."
+            importError = String(localized: "That file isn't a valid notchX theme.")
         }
     }
 }
@@ -415,12 +415,18 @@ struct NotesSettings: View {
     @ObservedObject private var notes = QuickNotesStore.shared
     @ObservedObject private var clipboard = ClipboardHistory.shared
     @Default(.clipboardHistoryLimit) private var limit
+    @Default(.clipboardPersist) private var persist
+    @Default(.clipboardRetentionDays) private var retention
 
     var body: some View {
         Form {
             Section {
                 Defaults.Toggle(key: .enableNotesTab) {
                     Text("Show Notes tab in the notch")
+                }
+                HStack {
+                    Button("Open Floating Note") { FloatingNoteController.shared.show() }
+                    Defaults.Toggle(key: .floatingNoteOnTop) { Text("Keep above other windows") }
                 }
             } footer: {
                 Text("Quick notes are saved only on this Mac.")
@@ -431,13 +437,25 @@ struct NotesSettings: View {
                 Defaults.Toggle(key: .clipboardHistoryEnabled) {
                     Text("Keep clipboard history")
                 }
-                Stepper("Remember the last \(limit) items", value: $limit, in: 5...100, step: 5)
+                Defaults.Toggle(key: .clipboardPersist) {
+                    Text("Remember history after quitting (encrypted)")
+                }
+                if persist {
+                    Picker("Keep items for", selection: $retention) {
+                        Text("1 day").tag(1)
+                        Text("7 days").tag(7)
+                        Text("30 days").tag(30)
+                        Text("90 days").tag(90)
+                        Text("Until I clear it").tag(0)
+                    }
+                }
+                Stepper("Remember the last \(limit) items", value: $limit, in: 5...(persist ? 1000 : 100), step: 5)
                 Button("Clear clipboard history") { clipboard.clear() }
                     .disabled(clipboard.entries.isEmpty)
             } header: {
                 Text("Clipboard")
             } footer: {
-                Text("Only text is kept, in memory only: nothing is written to disk and the history is gone when notchX quits. Items that password managers mark as private are never recorded.")
+                Text("Only text is kept. By default history lives in memory only and is gone when notchX quits. If you choose to remember it, it's encrypted on disk with a key stored in your Keychain. Items that password managers mark as private are never recorded.")
                     .font(.caption).foregroundStyle(.secondary)
             }
 

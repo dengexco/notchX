@@ -2,9 +2,7 @@
 //  RemindersSync.swift
 //  notchX
 //
-//  Optional two-way sync between notchX tasks and a "notchX" list in Apple Reminders.
-//  Everything goes through EventKit on this Mac; if your Reminders use iCloud, Apple
-//  syncs them to your other devices. notchX itself sends nothing anywhere.
+//  Created by dengeX on 29.11.2026.
 //
 
 import Combine
@@ -30,7 +28,7 @@ final class RemindersSync: ObservableObject {
     private var pullTask: Task<Void, Never>?
 
     private var isActive: Bool {
-        Defaults[.remindersSyncEnabled] && EKEventStore.authorizationStatus(for: .reminder) == .fullAccess
+        !AppSupport.isDemo && !AppSupport.isTesting && Defaults[.remindersSyncEnabled] && EKEventStore.authorizationStatus(for: .reminder) == .fullAccess
     }
 
     private init() {
@@ -51,12 +49,12 @@ final class RemindersSync: ObservableObject {
         do {
             let granted = try await store.requestFullAccessToReminders()
             guard granted else {
-                status = "notchX needs access to Reminders. You can allow it in System Settings › Privacy & Security › Reminders."
+                status = String(localized: "notchX needs access to Reminders. You can allow it in System Settings › Privacy & Security › Reminders.")
                 Defaults[.remindersSyncEnabled] = false
                 return
             }
         } catch {
-            status = "Couldn't get access to Reminders."
+            status = String(localized: "Couldn't get access to Reminders.")
             Defaults[.remindersSyncEnabled] = false
             return
         }
@@ -67,13 +65,13 @@ final class RemindersSync: ObservableObject {
     func disable() {
         Defaults[.remindersSyncEnabled] = false
         TodoStore.shared.unlinkAllReminders()
-        status = "Sync is off. Your tasks and the \(Self.listTitle) list in Reminders were left as they are."
+        status = String(localized: "Sync is off. Your tasks and the \(Self.listTitle) list in Reminders were left as they are.")
     }
 
     private func start() async {
         guard isActive else { return }
         guard ensureList() != nil else {
-            status = "Couldn't create the \(Self.listTitle) list in Reminders."
+            status = String(localized: "Couldn't create the \(Self.listTitle) list in Reminders.")
             return
         }
         // Upload tasks that aren't linked yet, then pull the list.

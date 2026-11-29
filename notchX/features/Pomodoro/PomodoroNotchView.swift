@@ -2,7 +2,7 @@
 //  PomodoroNotchView.swift
 //  notchX
 //
-//  Focus timer tab: a little tomato buddy inside a progress ring, plus controls.
+//  Created by dengeX on 29.11.2026.
 //
 
 import Defaults
@@ -92,9 +92,15 @@ private struct TaskPicker: View {
         } label: {
             HStack(spacing: 4) {
                 Image(systemName: "checklist")
-                Text(timer.focusTask?.title ?? (open.isEmpty ? "No tasks" : "Pick a task"))
-                    .lineLimit(1)
-                    .truncationMode(.tail)
+                Group {
+                    if let task = timer.focusTask {
+                        Text(task.title)
+                    } else {
+                        Text(open.isEmpty ? "No tasks" : "Pick a task")
+                    }
+                }
+                .lineLimit(1)
+                .truncationMode(.tail)
             }
             .font(.system(size: 11, weight: .medium, design: .rounded))
             .foregroundStyle(.white.opacity(timer.focusTask == nil ? 0.45 : 0.8))

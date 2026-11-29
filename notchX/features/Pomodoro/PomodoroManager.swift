@@ -2,8 +2,7 @@
 //  PomodoroManager.swift
 //  notchX
 //
-//  Focus timer (Pomodoro). Time is tracked against an end date, so it stays exact
-//  even if the timer callbacks are delayed while the Mac is busy or asleep.
+//  Created by dengeX on 29.11.2026.
 //
 
 import AppKit
@@ -20,9 +19,9 @@ final class PomodoroManager: ObservableObject {
 
         var title: String {
             switch self {
-            case .focus: return "Focus"
-            case .shortBreak: return "Short break"
-            case .longBreak: return "Long break"
+            case .focus: return String(localized: "Focus")
+            case .shortBreak: return String(localized: "Short break")
+            case .longBreak: return String(localized: "Long break")
             }
         }
 

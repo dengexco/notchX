@@ -2,8 +2,7 @@
 //  FocusHistory.swift
 //  notchX
 //
-//  Local log of finished focus sessions, used for daily counts, streaks and charts.
-//  Stored as JSON in the app's sandboxed Application Support folder only.
+//  Created by dengeX on 29.11.2026.
 //
 
 import Foundation
@@ -65,6 +64,13 @@ final class FocusHistory: ObservableObject {
         save()
     }
 
+    /// Replaces history with sample sessions (demo mode only).
+    func loadDemo(_ demo: [FocusSession]) {
+        guard AppSupport.isDemo else { return }
+        sessions = demo
+        save()
+    }
+
     // MARK: Stats
 
     func sessions(on day: Date) -> [FocusSession] {
@@ -123,7 +129,7 @@ final class FocusHistory: ObservableObject {
         let previousWeekMinutes: Int
 
         var hoursText: String {
-            minutes < 60 ? "\(minutes) min" : String(format: "%.1f h", Double(minutes) / 60)
+            minutes < 60 ? String(localized: "\(minutes) min") : String(localized: "\(String(format: "%.1f", Double(minutes) / 60)) h")
         }
 
         /// Change compared with the previous week, e.g. +20%.
@@ -178,6 +184,8 @@ final class FocusHistory: ObservableObject {
         sessions = AppSupport.load([FocusSession].self, from: fileURL) ?? []
     }
 
+    func reload() { load() }
+
     private func save() {
         AppSupport.save(sessions, to: fileURL)
     }
@@ -185,10 +193,16 @@ final class FocusHistory: ObservableObject {
 
 /// Small helper for notchX's local JSON files.
 enum AppSupport {
+    /// `--demo-data` (used for screenshots) keeps everything in a separate folder so the
+    /// user's real tasks, notes and history are never shown or touched.
+    static let isDemo = ProcessInfo.processInfo.arguments.contains("--demo-data")
+    /// True inside unit tests: the app skips its normal startup and never touches Reminders.
+    static let isTesting = NSClassFromString("XCTestCase") != nil
+
     static func url(for fileName: String) -> URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        return base.appendingPathComponent("notchX", isDirectory: true).appendingPathComponent(fileName)
+        return base.appendingPathComponent(isDemo ? "notchX-demo" : "notchX", isDirectory: true).appendingPathComponent(fileName)
     }
 
     static func load<T: Decodable>(_ type: T.Type, from url: URL) -> T? {
@@ -214,6 +228,8 @@ enum AppSupport {
             encoder.dateEncodingStrategy = .iso8601
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             try encoder.encode(value).write(to: url, options: [.atomic])
+            let name = url.lastPathComponent
+            Task { @MainActor in FolderSync.shared.didSave(name) }
         } catch {
             NSLog("notchX: could not save \(url.lastPathComponent): \(error)")
         }

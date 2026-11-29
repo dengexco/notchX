@@ -2,11 +2,7 @@
 //  FocusModeController.swift
 //  notchX
 //
-//  Turns macOS Focus (e.g. Do Not Disturb) on while a pomodoro runs.
-//
-//  macOS has no public API for apps to switch Focus, so notchX runs two Shortcuts
-//  the user creates once ("Set Focus → Do Not Disturb → On / Off"). They run through
-//  the shortcuts:// URL scheme, which works inside the app sandbox.
+//  Created by dengeX on 29.11.2026.
 //
 
 import AppKit

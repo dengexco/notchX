@@ -2,9 +2,7 @@
 //  WeatherService.swift
 //  notchX
 //
-//  Opt-in weather from Open-Meteo (open source, no account, no API key).
-//  Privacy: notchX never asks for your location. You type a city; only that city's
-//  coordinates (rounded to ~1 km) are sent when weather refreshes, over HTTPS.
+//  Created by dengeX on 29.11.2026.
 //
 
 import Combine
@@ -108,7 +106,7 @@ final class WeatherService: ObservableObject {
             snapshot = decoded.snapshot
             lastError = nil
         } catch {
-            lastError = "Couldn't load weather."
+            lastError = String(localized: "Couldn't load weather.")
         }
     }
 
@@ -153,17 +151,17 @@ final class WeatherService: ObservableObject {
 
     static func description(for code: Int) -> String {
         switch code {
-        case 0: return "Clear"
-        case 1: return "Mostly clear"
-        case 2: return "Partly cloudy"
-        case 3: return "Cloudy"
-        case 45, 48: return "Fog"
-        case 51...57: return "Drizzle"
-        case 61...67: return "Rain"
-        case 71...77: return "Snow"
-        case 80...82: return "Showers"
-        case 85, 86: return "Snow showers"
-        case 95...99: return "Thunderstorm"
+        case 0: return String(localized: "Clear")
+        case 1: return String(localized: "Mostly clear")
+        case 2: return String(localized: "Partly cloudy")
+        case 3: return String(localized: "Cloudy")
+        case 45, 48: return String(localized: "Fog")
+        case 51...57: return String(localized: "Drizzle")
+        case 61...67: return String(localized: "Rain")
+        case 71...77: return String(localized: "Snow")
+        case 80...82: return String(localized: "Showers")
+        case 85, 86: return String(localized: "Snow showers")
+        case 95...99: return String(localized: "Thunderstorm")
         default: return "—"
         }
     }

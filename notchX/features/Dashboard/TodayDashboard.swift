@@ -2,7 +2,7 @@
 //  TodayDashboard.swift
 //  notchX
 //
-//  The first page of the notchX window: today's focus, tasks and a weekly chart.
+//  Created by dengeX on 29.11.2026.
 //
 
 import Charts
@@ -14,11 +14,21 @@ struct TodayDashboard: View {
     @ObservedObject private var timer = PomodoroManager.shared
     @ObservedObject private var tasks = TodoStore.shared
     @State private var draft = ""
+    /// False renders the page without a scroll view (for screenshots).
+    var scrolls = true
 
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
     var body: some View {
-        ScrollView {
+        if scrolls {
+            ScrollView { page }
+                .navigationTitle("Today")
+        } else {
+            page
+        }
+    }
+
+    private var page: some View {
             VStack(alignment: .leading, spacing: 18) {
                 header
                 WeatherCard()
@@ -39,8 +49,6 @@ struct TodayDashboard: View {
                 totals
             }
             .padding(24)
-        }
-        .navigationTitle("Today")
     }
 
     private var tasksDoneToday: Int {
@@ -63,9 +71,9 @@ struct TodayDashboard: View {
 
     private var greeting: String {
         switch Calendar.current.component(.hour, from: Date()) {
-        case 5..<12: return "Good morning"
-        case 12..<18: return "Good afternoon"
-        default: return "Good evening"
+        case 5..<12: return String(localized: "Good morning")
+        case 12..<18: return String(localized: "Good afternoon")
+        default: return String(localized: "Good evening")
         }
     }
 
@@ -136,7 +144,8 @@ struct TodayDashboard: View {
                 }
                 Divider()
                 VStack(alignment: .leading, spacing: 6) {
-                    Label("\(week.count) pomodoros on \(week.activeDays) \(week.activeDays == 1 ? "day" : "days")", systemImage: "timer")
+                    Label(week.activeDays == 1 ? "\(week.count) pomodoros on 1 day" : "\(week.count) pomodoros on \(week.activeDays) days",
+                          systemImage: "timer")
                     if let best = week.bestDay {
                         Label("Best: \(best.date.formatted(.dateTime.weekday(.wide))) · \(best.minutes) min", systemImage: "trophy")
                     }
@@ -148,6 +157,7 @@ struct TodayDashboard: View {
                 .font(.callout)
                 Spacer(minLength: 0)
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -261,7 +271,7 @@ struct TodayDashboard: View {
     private var totals: some View {
         HStack(spacing: 18) {
             Label("\(history.totalCount) pomodoros all time", systemImage: "sum")
-            Label(formatHours(history.totalMinutes) + " focused", systemImage: "hourglass")
+            Label("\(formatHours(history.totalMinutes)) focused", systemImage: "hourglass")
             if let best = history.bestDay {
                 Label("Best day: \(best.count) on \(best.date.formatted(.dateTime.month(.abbreviated).day()))", systemImage: "trophy")
             }
@@ -271,14 +281,14 @@ struct TodayDashboard: View {
     }
 
     private func formatHours(_ minutes: Int) -> String {
-        minutes < 60 ? "\(minutes) min" : String(format: "%.1f h", Double(minutes) / 60)
+        minutes < 60 ? String(localized: "\(minutes) min") : String(localized: "\(String(format: "%.1f", Double(minutes) / 60)) h")
     }
 }
 
 private struct StatCard: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: String
-    let detail: String
+    let detail: LocalizedStringKey
     let symbol: String
     let tint: Color
 

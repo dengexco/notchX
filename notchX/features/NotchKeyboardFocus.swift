@@ -2,8 +2,7 @@
 //  NotchKeyboardFocus.swift
 //  notchX
 //
-//  The notch panel normally refuses key status so it never steals typing from the
-//  app you're using. Views with a text field (like Tasks) opt in while visible.
+//  Created by dengeX on 29.11.2026.
 //
 
 import AppKit

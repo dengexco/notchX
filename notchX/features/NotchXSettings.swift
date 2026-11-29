@@ -2,7 +2,7 @@
 //  NotchXSettings.swift
 //  notchX
 //
-//  Settings keys for notchX features (tasks, focus timer, themes, app presence).
+//  Created by dengeX on 29.11.2026.
 //
 
 import Defaults

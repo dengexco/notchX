@@ -2,9 +2,7 @@
 //  Mascots.swift
 //  notchX
 //
-//  Little focus buddies for the Pomodoro timer. They share one face (blinking eyes,
-//  blush, mouth) and react to the timer: idle, focused (breathing) or relaxed
-//  (happy closed eyes during breaks).
+//  Created by dengeX on 29.11.2026.
 //
 
 import Defaults
@@ -19,12 +17,12 @@ enum MascotKind: String, CaseIterable, Identifiable, Defaults.Serializable {
 
     var displayName: String {
         switch self {
-        case .tomato: return "Tomato"
-        case .cat: return "Cat"
-        case .ghost: return "Ghost"
-        case .frog: return "Frog"
-        case .bunny: return "Bunny"
-        case .cloud: return "Cloud"
+        case .tomato: return String(localized: "Tomato")
+        case .cat: return String(localized: "Cat")
+        case .ghost: return String(localized: "Ghost")
+        case .frog: return String(localized: "Frog")
+        case .bunny: return String(localized: "Bunny")
+        case .cloud: return String(localized: "Cloud")
         }
     }
 

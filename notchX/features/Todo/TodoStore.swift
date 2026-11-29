@@ -2,8 +2,7 @@
 //  TodoStore.swift
 //  notchX
 //
-//  Local-only task list. Tasks are stored as JSON inside the app's sandboxed
-//  Application Support folder and never leave the Mac.
+//  Created by dengeX on 29.11.2026.
 //
 
 import Foundation
@@ -153,11 +152,10 @@ final class TodoStore: ObservableObject {
     // MARK: Persistence
 
     private static func defaultFileURL() -> URL {
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? FileManager.default.temporaryDirectory
-        return base.appendingPathComponent("notchX", isDirectory: true)
-            .appendingPathComponent("tasks.json")
+        AppSupport.url(for: "tasks.json")
     }
+
+    func reload() { load() }
 
     private func load() {
         guard let data = try? Data(contentsOf: fileURL) else { return }
@@ -177,6 +175,7 @@ final class TodoStore: ObservableObject {
                 at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             let data = try JSONEncoder.todo.encode(items)
             try data.write(to: fileURL, options: [.atomic])
+            if fileURL == AppSupport.url(for: "tasks.json") { FolderSync.shared.didSave("tasks.json") }
         } catch {
             NSLog("notchX: could not save tasks: \(error)")
         }

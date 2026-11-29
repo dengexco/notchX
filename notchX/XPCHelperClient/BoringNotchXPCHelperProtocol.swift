@@ -20,5 +20,8 @@ import Foundation
     func isScreenBrightnessAvailable(with reply: @escaping (Bool) -> Void)
     func currentScreenBrightness(with reply: @escaping (NSNumber?) -> Void)
     func setScreenBrightness(_ value: Float, with reply: @escaping (Bool) -> Void)
+    // notchX: window management and pasting (need Accessibility permission)
+    func arrangeFrontWindow(_ layout: String, with reply: @escaping (Bool) -> Void)
+    func pasteIntoFrontApp(with reply: @escaping (Bool) -> Void)
 }
 

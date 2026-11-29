@@ -54,6 +54,11 @@ final class XPCHelperClient: NSObject {
     }
     
     @MainActor
+    fileprivate func ensureRemoteServicePublic() -> RemoteXPCService<BoringNotchXPCHelperProtocol> {
+        ensureRemoteService()
+    }
+
+    @MainActor
     private func getRemoteService() -> RemoteXPCService<BoringNotchXPCHelperProtocol>? {
         remoteService
     }
@@ -236,6 +241,32 @@ final class XPCHelperClient: NSObject {
                 service.setScreenBrightness(value) { success in
                     continuation.resume(returning: success)
                 }
+            }
+        } catch {
+            return false
+        }
+    }
+}
+
+extension XPCHelperClient {
+    /// Moves/resizes the frontmost app's window. Needs Accessibility permission.
+    nonisolated func arrangeFrontWindow(_ layout: String) async -> Bool {
+        do {
+            let service = await MainActor.run { ensureRemoteServicePublic() }
+            return try await service.withContinuation { service, continuation in
+                service.arrangeFrontWindow(layout) { continuation.resume(returning: $0) }
+            }
+        } catch {
+            return false
+        }
+    }
+
+    /// Sends ⌘V to the frontmost app. Needs Accessibility permission.
+    nonisolated func pasteIntoFrontApp() async -> Bool {
+        do {
+            let service = await MainActor.run { ensureRemoteServicePublic() }
+            return try await service.withContinuation { service, continuation in
+                service.pasteIntoFrontApp { continuation.resume(returning: $0) }
             }
         } catch {
             return false

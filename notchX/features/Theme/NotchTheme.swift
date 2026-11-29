@@ -2,9 +2,7 @@
 //  NotchTheme.swift
 //  notchX
 //
-//  Backgrounds for the notch. On MacBooks the closed notch stays black so it blends
-//  into the camera cutout; themes color the expanded panel. On displays without a
-//  camera (Mac mini, external monitors) the closed notch can be themed as well.
+//  Created by dengeX on 29.11.2026.
 //
 
 import AppKit
@@ -20,7 +18,7 @@ enum NotchBackgroundStyle: String, CaseIterable, Codable, Identifiable, Defaults
     case aurora
 
     var id: String { rawValue }
-    var displayName: String { self == .linear ? "Gradient" : "Aurora" }
+    var displayName: String { self == .linear ? String(localized: "Gradient") : String(localized: "Aurora") }
 }
 
 enum NotchTheme: String, CaseIterable, Identifiable, Defaults.Serializable {
@@ -34,23 +32,23 @@ enum NotchTheme: String, CaseIterable, Identifiable, Defaults.Serializable {
 
     var displayName: String {
         switch self {
-        case .midnight: return "Midnight"
-        case .graphite: return "Graphite"
-        case .ocean: return "Ocean"
-        case .sunset: return "Sunset"
-        case .forest: return "Forest"
-        case .lavender: return "Lavender"
-        case .candy: return "Candy"
-        case .aurora: return "Aurora"
-        case .dusk: return "Dusk"
-        case .bloom: return "Bloom"
-        case .nebula: return "Nebula"
-        case .peach: return "Peach"
-        case .glacier: return "Glacier"
-        case .ember: return "Ember"
-        case .lagoon: return "Lagoon"
-        case .prism: return "Prism"
-        case .custom: return "Custom"
+        case .midnight: return String(localized: "Midnight")
+        case .graphite: return String(localized: "Graphite")
+        case .ocean: return String(localized: "Ocean")
+        case .sunset: return String(localized: "Sunset")
+        case .forest: return String(localized: "Forest")
+        case .lavender: return String(localized: "Lavender")
+        case .candy: return String(localized: "Candy")
+        case .aurora: return String(localized: "Aurora")
+        case .dusk: return String(localized: "Dusk")
+        case .bloom: return String(localized: "Bloom")
+        case .nebula: return String(localized: "Nebula")
+        case .peach: return String(localized: "Peach")
+        case .glacier: return String(localized: "Glacier")
+        case .ember: return String(localized: "Ember")
+        case .lagoon: return String(localized: "Lagoon")
+        case .prism: return String(localized: "Prism")
+        case .custom: return String(localized: "Custom")
         }
     }
 
