@@ -8742,6 +8742,46 @@
         }
       }
     },
+    "Enable Accessibility Access" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erişilebilirlik Erişimini Aç"
+          }
+        }
+      }
+    },
+    "Enable Calendar Access" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takvim Erişimini Aç"
+          }
+        }
+      }
+    },
+    "Enable Camera Access" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera Erişimini Aç"
+          }
+        }
+      }
+    },
+    "Enable Reminders Access" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anımsatıcılar Erişimini Aç"
+          }
+        }
+      }
+    },
     "Enable blur effect behind album art" : {
       "localizations" : {
         "ar" : {
@@ -16632,6 +16672,16 @@
         }
       }
     },
+    "Nothing is recorded or sent anywhere. You can turn it off any time in System Settings › Privacy & Security › Accessibility." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiçbir şey kaydedilmez veya bir yere gönderilmez. İstediğiniz zaman Sistem Ayarları › Gizlilik ve Güvenlik › Erişilebilirlik bölümünden kapatabilirsiniz."
+          }
+        }
+      }
+    },
     "Nothing open. Enjoy the calm ✨" : {
       "localizations" : {
         "tr" : {
@@ -17208,6 +17258,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "悬停时打开Notch"
+          }
+        }
+      }
+    },
+    "Open notchX when I log in" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturum açtığımda notchX'i aç"
           }
         }
       }
@@ -26129,6 +26189,26 @@
         }
       }
     },
+    "Your calendar data is only used to show your events and is never shared." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takvim verileriniz yalnızca etkinliklerinizi göstermek için kullanılır ve asla paylaşılmaz."
+          }
+        }
+      }
+    },
+    "Your camera is never used without your consent, and nothing is recorded or stored." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameranız izniniz olmadan asla kullanılmaz; hiçbir şey kaydedilmez veya saklanmaz."
+          }
+        }
+      }
+    },
     "Your macOS system accent color" : {
       "localizations" : {
         "ar" : {
@@ -26235,6 +26315,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Çentiğiniz, güçlendirilmiş"
+          }
+        }
+      }
+    },
+    "Your reminders data is only used to show your reminders and is never shared." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anımsatıcı verileriniz yalnızca anımsatıcılarınızı göstermek için kullanılır ve asla paylaşılmaz."
           }
         }
       }
@@ -26699,6 +26789,46 @@
         }
       }
     },
+    "notchX can show all your upcoming events in one place. Access to your calendar is needed to display your schedule." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "notchX yaklaşan tüm etkinliklerinizi tek yerde gösterebilir. Programınızı göstermek için takviminize erişim gerekir."
+          }
+        }
+      }
+    },
+    "notchX can show your scheduled reminders alongside your calendar events. Access to Reminders is needed to display your reminders." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "notchX planlı anımsatıcılarınızı takvim etkinliklerinizin yanında gösterebilir. Anımsatıcılarınızı göstermek için Anımsatıcılar erişimi gerekir."
+          }
+        }
+      }
+    },
+    "notchX includes a mirror feature that lets you quickly check your appearance using your camera, right from the notch. Camera access is required only to show this live preview. You can turn the mirror feature on or off at any time in the app." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "notchX, kameranızla görünüşünüzü doğrudan çentikten hızlıca kontrol etmenizi sağlayan bir ayna özelliği içerir. Kamera erişimi yalnızca bu canlı önizlemeyi göstermek için gerekir. Ayna özelliğini uygulamadan istediğiniz zaman açıp kapatabilirsiniz."
+          }
+        }
+      }
+    },
+    "notchX lives in your notch and menu bar, so it doesn't need a Dock icon. Press ⌘⇧Space for the launcher." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "notchX çentikte ve menü çubuğunda yaşar, bu yüzden Dock simgesine ihtiyaç duymaz. Başlatıcı için ⌘⇧Boşluk'a basın."
+          }
+        }
+      }
+    },
     "notchX needs access to Reminders. You can allow it in System Settings › Privacy & Security › Reminders." : {
       "localizations" : {
         "tr" : {
@@ -26715,6 +26845,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "notchX yalnızca izin verdiğiniz klasörlerde arama yapar"
+          }
+        }
+      }
+    },
+    "notchX uses Accessibility to show its own volume and brightness HUD, to move windows from the launcher (“left half”, “maximize”) and to paste snippets, emoji and AI results into the app you're using." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "notchX, Erişilebilirlik iznini kendi ses ve parlaklık göstergesini göstermek, başlatıcıdan pencere taşımak (“left half”, “maximize”) ve metin parçalarını, emojileri ve yapay zekâ sonuçlarını kullandığınız uygulamaya yapıştırmak için kullanır."
           }
         }
       }

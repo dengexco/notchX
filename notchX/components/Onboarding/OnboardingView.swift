@@ -106,8 +106,8 @@ struct OnboardingView: View {
                 PermissionRequestView(
                     icon: Image(systemName: "hand.raised.fill"),
                     title: "Enable Accessibility Access",
-                    description: "Accessibility access is required to replace system notifications with the notchX HUD. This allows the app to intercept media and brightness events to display custom HUD overlays.",
-                    privacyNote: "Accessibility access is used only to improve media and brightness notifications. No data is collected or shared.",
+                    description: "notchX uses Accessibility to show its own volume and brightness HUD, to move windows from the launcher (“left half”, “maximize”) and to paste snippets, emoji and AI results into the app you're using.",
+                    privacyNote: "Nothing is recorded or sent anywhere. You can turn it off any time in System Settings › Privacy & Security › Accessibility.",
                     onAllow: {
                         Task {
                             await requestAccessibilityPermission()

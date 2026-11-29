@@ -445,10 +445,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         setupDragDetectors()
 
         if coordinator.firstLaunch {
+            Defaults[.permissionsPromptVersion] = 1
             DispatchQueue.main.async {
                 self.showOnboardingWindow()
             }
             playWelcomeSound()
+        } else if Defaults[.permissionsPromptVersion] < 1 {
+            // The launcher added new uses for Accessibility; ask once on existing installs.
+            Defaults[.permissionsPromptVersion] = 1
+            Task { @MainActor in
+                if await !XPCHelperClient.shared.isAccessibilityAuthorized() {
+                    self.showOnboardingWindow(step: .accessibilityPermission)
+                }
+            }
         } else if MusicManager.shared.isNowPlayingDeprecated
             && Defaults[.mediaController] == .nowPlaying
         {

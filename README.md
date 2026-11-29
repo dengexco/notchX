@@ -41,7 +41,8 @@
 - **Quicklinks**, a simple and safe extension system: keyword + link packs you can share. See [docs/EXTENSIONS.md](docs/EXTENSIONS.md).
 
 **A real Mac app**
-- Dock icon, an animated launch screen, and a **Today** dashboard with pomodoros, streaks, a 7-day chart and a weekly recap.
+- Lives in the notch and menu bar, with no Dock clutter (turn the Dock icon on in Settings if you like). It can open at login and asks for its permissions once, on first launch.
+- An animated launch screen and a **Today** dashboard with pomodoros, streaks, a 7-day chart and a weekly recap.
 - **Themes**: gradients and soft aurora backgrounds. On a Mac mini or external display, the closed notch can be colored too; on MacBooks it stays black to match the camera. Export and share themes as files.
 - **Sync without a server**: point notchX at a folder in iCloud Drive or Dropbox and your tasks, notes, focus history, snippets and quicklinks follow you to your other Mac.
 - English and Turkish.

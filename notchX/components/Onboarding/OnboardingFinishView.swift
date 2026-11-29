@@ -6,11 +6,13 @@
 //
 
 
+import LaunchAtLogin
 import SwiftUI
 
 struct OnboardingFinishView: View {
     let onFinish: () -> Void
     let onOpenSettings: () -> Void
+    @State private var openAtLogin = true
 
     var body: some View {
         VStack(spacing: 20) {
@@ -31,7 +33,16 @@ struct OnboardingFinishView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
             
-            Spacer()
+            Toggle("Open notchX when I log in", isOn: $openAtLogin)
+                .toggleStyle(.switch)
+                .padding(.top, 8)
+
+            Text("notchX lives in your notch and menu bar, so it doesn't need a Dock icon. Press ⌘⇧Space for the launcher.")
+                .font(.callout)
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 40)
+
             Spacer()
 
             VStack(spacing: 12) {
@@ -41,7 +52,10 @@ struct OnboardingFinishView: View {
                 }
                 .controlSize(.large)
 
-                Button("Finish", action: onFinish)
+                Button("Finish") {
+                    LaunchAtLogin.isEnabled = openAtLogin
+                    onFinish()
+                }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
                     .keyboardShortcut(.defaultAction)

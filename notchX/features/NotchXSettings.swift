@@ -11,7 +11,9 @@ import Foundation
 extension Defaults.Keys {
     // MARK: App presence
     /// Show notchX in the Dock and app switcher like a regular Mac app.
-    static let showInDock = Key<Bool>("nx.showInDock", default: true)
+    static let showInDock = Key<Bool>("nx.showInDock", default: false)
+    /// Bumped when notchX needs a permission the user hasn't been asked about yet.
+    static let permissionsPromptVersion = Key<Int>("nx.permissionsPromptVersion", default: 0)
 
     // MARK: Tasks
     static let enableTodo = Key<Bool>("nx.enableTodo", default: true)
