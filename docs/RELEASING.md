@@ -40,7 +40,7 @@ Sparkle only installs updates signed with your private EdDSA key.
 
 ### Update feed
 The app checks `https://dengexco.github.io/notchX/appcast.xml`. Enable **GitHub Pages** for the
-repository and publish the `updater/` folder (or point `SUFeedURL` in `Info.plist` elsewhere).
+repository (it already serves the `docs/` folder, which contains `appcast.xml` and the website).
 
 ## 2. Each release
 
@@ -58,10 +58,10 @@ repository and publish the `updater/` folder (or point `SUFeedURL` in `Info.plis
 
    ```bash
    ./sign_update notchX.dmg      # prints sparkle:edSignature and length
-   ./generate_appcast path/to/folder-with-dmgs   # or edit updater/appcast.xml by hand
+   ./generate_appcast path/to/folder-with-dmgs   # or edit docs/appcast.xml by hand
    ```
 
-6. Create a GitHub release with the DMG attached, then publish the updated `updater/appcast.xml`.
+6. Create a GitHub release with the DMG attached, then commit the updated `docs/appcast.xml`.
 
 ## Automating it later
 
