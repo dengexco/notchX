@@ -527,7 +527,9 @@ struct ContentView: View {
     // MARK: - Hover Management
 
     private func handleHover(_ hovering: Bool) {
-        if coordinator.firstLaunch { return }
+        // Only the hello animation ignores hover. `firstLaunch` stays true until onboarding is
+        // finished, so gating on it left the notch stuck open whenever onboarding was still pending.
+        if coordinator.helloAnimationRunning { return }
         hoverTask?.cancel()
         
         if hovering {
